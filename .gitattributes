@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.patch -text

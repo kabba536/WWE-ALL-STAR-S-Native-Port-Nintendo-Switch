@@ -1,1 +1,229 @@
-# WWE-ALL-STARS-Native-Port-Nintendo-Switch
+# WWE All Stars Native Port for Nintendo Switch
+
+**wwenx** is a native port of WWE All Stars for Nintendo Switch, based on the static recompilation of the original Xbox 360 executable.
+
+Play WWE All Stars directly on Nintendo Switch hardware with a native rendering pipeline, a custom in-game settings menu and a steady 60 FPS experience at stock clock speeds.
+
+No game files are included. You must provide your own legitimate copy of WWE All Stars for Xbox 360 and Title Update 2.
+
+> [!IMPORTANT]
+> **wwenx v0.1.0 is the current release.**
+>
+> - **A steady 60 FPS at stock clock speeds**, in docked and handheld mode. Overclocking is not required.
+> - **Light/dark flashes fixed.** Entrances, finishers, KOs and the loading screen no longer flash between brightness levels.
+> - **2,024 precompiled shaders** embedded in the NRO: every shader from the game's packages plus the five the game generates at runtime.
+> - **Custom in-game menu** opened with **L + R + D-PAD UP**.
+> - **Dynamic resolution** targeting 720p docked (576–720p) and 540–720p handheld, with 4x MSAA on by default.
+
+## Download
+
+**[Download the latest release](https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/tag/v0.1.0)**
+
+The release package `wwenx_0.1.0.zip` contains:
+
+- `switch/wwenx/wwenx.nro` — the runtime
+- `switch/wwenx/wwenx.toml` — the player configuration
+- `switch/wwenx/LEIA-ME.txt` — installation notes (Portuguese)
+- `switch/wwenx/CREDITOS.txt` — credits
+
+Use the runtime package from the release page. The *Source code* archives on the release page are for developers and cannot run the game on their own.
+
+## Performance
+
+Tested on real Nintendo Switch hardware at stock clock speeds, docked and handheld.
+
+| Mode | Internal resolution | Output | Frame rate |
+|---|---|---|---|
+| Docked | 720p target, dynamic 576–720p | 1080p | **60 FPS** |
+| Handheld | 540–720p, dynamic | 720p | **60 FPS** |
+
+- **Stock clocks.** The game holds 60 FPS without any overclock.
+- **Dynamic resolution.** Docked rendering targets 720p and only lowers the internal resolution (down to 576p) when a frame would take longer than 16 ms of GPU time. Handheld mode scales between 540p and 720p the same way.
+- **4x MSAA** is enabled by default for smoother edges. It can be changed in the in-game menu.
+- **Fixed 60 Hz timestep.** WWE All Stars advances its game logic at a fixed 1/60 s per frame and does not read real time, so the port deliberately does not offer a frame cap below 60: a lower cap would slow the game down. The menu keeps its frame-rate and frame-generation rows hidden.
+
+## Graphics and visual fixes
+
+### The light/dark flashes (fixed in v0.1.0)
+
+Earlier builds stepped between two brightness levels during entrances, finishers, KOs and on the loading screen, while the HUD stayed correct.
+
+The cause was found with frame captures from the console. WWE All Stars (Unreal Engine 3) keeps a single surface header for its final 1280x720 colour target and rewrites the `RB_COLOR_INFO` value inside a frame: the tone-mapping composite is drawn with gamma encoding (`000102D0`), the HUD without it (`000002D0`), and the next quad with gamma again. The render thread reads that header later than the draw that uses it. In heavy scenes it was a frame or more behind, so the 3D image could be drawn without its gamma encode while the HUD received one.
+
+wwenx now takes a draw's colour-target format and exponent bias from the device's **destination packet** (the registers `SetRenderTarget` left for that draw), exactly as the GPU does on the Xbox 360, instead of from the header in guest memory. The change is controlled by `wwenx_target_info_from_packet` in `wwenx.toml` (default `true`; `false` restores the old behaviour for comparison).
+
+### Shaders and rendering
+
+- Every shader from the UE3 packages is extracted from your own game files and translated ahead of time: 2,019 containers plus the 5 shaders the game generates at runtime, 2,024 in total, all embedded in the NRO.
+- The D3D renderer runs natively on deko3d, using the console's GPU directly.
+- Scale filters: Nearest, Bilinear, FSR Full and FSR Lite.
+- Brightness control, per-mode MSAA and anti-aliasing options in the menu.
+
+## wwenx custom menu
+
+Open the in-game menu at any time by pressing:
+
+**L + R + D-PAD UP**
+
+The menu follows the console language (the game's five languages are supported: English, German, French, Spanish and Italian) and includes:
+
+- Language
+- Internal resolution
+- Dynamic resolution
+- MSAA level (Off / 2x / 4x), per console mode
+- Anti-aliasing (Off / FXAA / SMAA), per console mode
+- Brightness
+- Upscale filter (Nearest / Bilinear / FSR Full / FSR Lite)
+- Show FPS
+- Controller button mapping
+
+The menu header shows `WWE ALL STARS / wwenx | Nintendo Switch | by Kabba536`.
+
+## How it works
+
+wwenx is not an emulator.
+
+The original Xbox 360 PowerPC executable (with Title Update 2 applied) is statically recompiled ahead of time into native ARM64 machine code using a modified ReXGlue runtime and the `renut` D3D GPU layer running on deko3d. The port includes native input handling, audio and video decoding, and a custom settings menu.
+
+The goal is to preserve the original game while making the best use of the Nintendo Switch's hardware.
+
+## Requirements
+
+- A Nintendo Switch running custom firmware, such as Atmosphère.
+- Your own legitimate WWE All Stars Xbox 360 disc (title ID `54510866`).
+- WWE All Stars Title Update 2 (`tu00000005_00000000`).
+- Approximately 6 GB of free space on the SD card.
+- Homebrew Menu running in title mode.
+
+Overclocking is optional and not needed for 60 FPS.
+
+## Installation
+
+1. Download `wwenx_0.1.0.zip` from the [release page](https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/tag/v0.1.0) and extract it to the root of your SD card, so the files end up in:
+
+   ```text
+   sdmc:/switch/wwenx/
+   ```
+
+   This installs `wwenx.nro`, `wwenx.toml`, `LEIA-ME.txt` and `CREDITOS.txt`.
+
+2. Extract your own WWE All Stars disc and copy the game files into:
+
+   ```text
+   sdmc:/switch/wwenx/game_root/
+   ```
+
+   This folder must contain `default.xex` along with the disc's folders such as `Game/` and `Splash/`.
+
+3. Copy Title Update 2 into:
+
+   ```text
+   sdmc:/switch/wwenx/update/
+   ```
+
+   This folder contains `default.xexp`, `Engine.xxx`, `Game.xxx`, `UI_*.xxx`, `Coalesced.*` and `PatchTOC.txt`. Alternatively, `default.xexp` can be placed in `game_root/` next to `default.xex`; the port applies it at startup.
+
+4. Open any installed Nintendo Switch game while holding **R** to enter the Homebrew Menu in title mode, then select **WWE All Stars**.
+
+5. On first launch, the port creates `wwenx.toml` if it is missing. You can delete it at any time to restore the defaults.
+
+> [!WARNING]
+> Do not launch wwenx through the Album application. Applet mode does not provide enough memory for the game.
+
+Spanish installation guide: [Guía de instalación en español](INSTALL_ES.md)
+
+## Updating from an older version
+
+Replace only `switch/wwenx/wwenx.nro` and `switch/wwenx/wwenx.toml` with the ones from the new release. Your `game_root/` and `update/` folders stay where they are.
+
+Keep `wwenx.nro` and `wwenx.toml` from the same release together. Back up your save data and custom settings before updating.
+
+## Configuration (`wwenx.toml`)
+
+`wwenx.toml` is written on first launch if missing; each line has a comment describing what it does. Commonly changed options:
+
+| Option | Default | Description |
+|---|---|---|
+| `msaa_level` | `4` | MSAA samples: `1` (off), `2` or `4` |
+| `banjo_renut_render_height_docked` | `720` | Docked internal render height |
+| `banjo_renut_dynamic_resolution_docked` | `true` | Dynamic resolution in docked mode (576–720p) |
+| `banjo_renut_dynamic_resolution_handheld` | `true` | Dynamic resolution in handheld mode (540–720p) |
+| `user_language` | `1` | `1` English, `3` German, `4` French, `5` Spanish, `6` Italian |
+| `wwenx_target_info_from_packet` | `true` | Gamma/bias from the draw's destination packet (the flash fix). `false` for comparison only |
+| `input_p1`, `input_p2` | empty | Per-player button mapping |
+
+Settings can also be changed in-game from the menu (L + R + D-PAD UP).
+
+## Known limitations
+
+- The port targets the Xbox 360 disc with title ID `54510866` and Title Update 2. Other versions are not supported.
+- Dynamic resolution may lower the internal resolution below 720p in very heavy scenes to keep 60 FPS.
+- wwenx v0.1.0 is the first public release. If you find a problem, please report it with the logs described below.
+
+## Reporting problems
+
+Open a GitHub issue and include:
+
+- wwenx version (`0.1.0`).
+- Nintendo Switch model (OLED, LCD, Lite) and whether you were docked or in handheld mode.
+- What you were doing and where the issue happened.
+- A description of the problem and, if possible, a short video.
+- The logs folder from `sdmc:/switch/wwenx/logs/`, compressed as a ZIP.
+
+Do not upload game files, disc images, title updates or personal data.
+
+## Support the project
+
+wwenx is a free, non-commercial community project.
+
+If you appreciate the work and would like to support continued development, you can contribute through PayPal:
+
+**[Support wwenx through PayPal](https://www.paypal.com/pt/digital-wallet/send-receive-money/send-money)**
+
+Recipient: `kabbapaypal@gmail.com`
+
+Donations are optional and do not purchase access, features or release dates. See [SUPPORT.md](SUPPORT.md) for more information.
+
+## Credits
+
+**Kabba536** — wwenx development, Nintendo Switch port, renderer integration, visual fixes, custom in-game menu and project maintenance.
+
+This port builds on the work of:
+
+- **shaneomac1337** — [WWE-AllStars-Recomp](https://github.com/shaneomac1337/WWE-AllStars-Recomp), the static recompilation of WWE All Stars, function seeds, mid-asm hooks, game fixes and runtime patches (BSD-3-Clause).
+- **elripalda** — [wweallstars-ps5](https://github.com/elripalda/wweallstars-ps5), the PlayStation 5 port of the same recompilation.
+- **KaikoClanworth1** — [wwe-svr2011-pc](https://github.com/KaikoClanworth1/wwe-svr2011-pc), D3D reference tables.
+- **ChanseyIsTheBest** — [renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base), the base tree and renderer integration.
+- **reNut** and **masterspike52** — the reNut D3D renderer, used with the author's permission.
+- **Tom Clay** — ReXGlue; derived from **Xenia** (Ben Vanik and contributors).
+- **StevensND** — [nfsmw-nx](https://github.com/StevensND/nfsmw-nx), the SDK's Nintendo Switch layer.
+- **hedge-dev** — [XenosRecomp](https://github.com/hedge-dev/XenosRecomp).
+- **fincs** — deko3d and uam.
+- **devkitPro** and **switchbrew** — libnx and homebrew development tools.
+- **Microsoft** — DirectX Shader Compiler (build tool, not included in the NRO).
+
+WWE All Stars and all associated intellectual property belong to their respective owners (THQ / 2K / WWE). This is an independent, non-commercial fan project and is not affiliated with, sponsored by or endorsed by the rights holders or Nintendo.
+
+## Source code
+
+wwenx is distributed under the GNU General Public License v3 (GPL-3.0). See [LICENSE](LICENSE).
+
+Corresponding source code is in [source/](source/): a patch against `renut_nx_ultimate_base` commit `f4ee8fea0aa1c6d7e7c41fb24e23538a18c8b05f` and a build script. Building requires your own legitimate copy of WWE All Stars for Xbox 360 and Title Update 2; no copyrighted game files are distributed with this project.
+
+See [source/README.md](source/README.md) for build instructions.
+
+## License and disclaimer
+
+See [LICENSE](LICENSE) for licensing information.
+
+WWE All Stars, WWE and all related trademarks and intellectual property belong to their respective owners.
+
+This is an independent, non-commercial fan project. It is not affiliated with, sponsored by or endorsed by the rights holders or Nintendo.
+
+Users must provide their own legitimate copy of WWE All Stars.
+
+---
+
+**WWE All Stars on Nintendo Switch.**
+
+**The port continues.**

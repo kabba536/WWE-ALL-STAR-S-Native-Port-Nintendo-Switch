@@ -1,0 +1,21 @@
+# Game files and build inputs (never commit)
+game/
+update/
+runtime_shaders/
+install/
+*.xex
+*.xexp
+*.iso
+*.xxx
+*.upk
+
+# Local build output
+saida/
+*.nro
+*.nso
+*.elf
+*.nacp
+*.map
+logs/
+*.log
+__pycache__/
