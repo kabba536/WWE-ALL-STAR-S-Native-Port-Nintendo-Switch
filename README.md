@@ -1,1 +1,1 @@
-# WWE-ALL-STAR-S-Native-Port-Nintendo-Switch
+# WWE-ALL-STARS-Native-Port-Nintendo-Switch
