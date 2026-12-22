@@ -7,8 +7,9 @@ Play WWE All Stars directly on Nintendo Switch hardware with a native rendering 
 No game files are included. You must provide your own legitimate copy of WWE All Stars for Xbox 360 and Title Update 2.
 
 > [!IMPORTANT]
-> **wwenx v0.1.0 is the current release.**
+> **wwenx v1.0.0 is the definitive version.** The port is complete and fully playable, with no known bugs.
 >
+> - **New boot screen**: the project logos and the legal notice, shown before the game starts.
 > - **A steady 60 FPS at stock clock speeds**, in docked and handheld mode. Overclocking is not required.
 > - **Light/dark flashes fixed.** Entrances, finishers, KOs and the loading screen no longer flash between brightness levels.
 > - **2,024 precompiled shaders** embedded in the NRO: every shader from the game's packages plus the five the game generates at runtime.
@@ -17,9 +18,9 @@ No game files are included. You must provide your own legitimate copy of WWE All
 
 ## Download
 
-**[Download the latest release](https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/tag/v0.1.0)**
+**[Download the latest release](https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/tag/v1.0.0)**
 
-The release package `wwenx_0.1.0.zip` contains:
+The release package `wwenx_1.0.0.zip` contains:
 
 - `switch/wwenx/wwenx.nro` — the runtime
 - `switch/wwenx/wwenx.toml` — the player configuration
@@ -41,6 +42,12 @@ Tested on real Nintendo Switch hardware at stock clock speeds, docked and handhe
 - **Dynamic resolution.** Docked rendering targets 720p and only lowers the internal resolution (down to 576p) when a frame would take longer than 16 ms of GPU time. Handheld mode scales between 540p and 720p the same way.
 - **4x MSAA** is enabled by default for smoother edges. It can be changed in the in-game menu.
 - **Fixed 60 Hz timestep.** WWE All Stars advances its game logic at a fixed 1/60 s per frame and does not read real time, so the port deliberately does not offer a frame cap below 60: a lower cap would slow the game down. The menu keeps its frame-rate and frame-generation rows hidden.
+
+## Boot screen (new in v1.0.0)
+
+wwenx now opens with its own boot sequence, about 13 seconds long: two project logos, then the legal notice. The game starts drawing when the sequence ends.
+
+To go straight to the game, set `wwenx_boot_splash = false` in `wwenx.toml`.
 
 ## Graphics and visual fixes
 
@@ -99,7 +106,7 @@ Overclocking is optional and not needed for 60 FPS.
 
 ## Installation
 
-1. Download `wwenx_0.1.0.zip` from the [release page](https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/tag/v0.1.0) and extract it to the root of your SD card, so the files end up in:
+1. Download `wwenx_1.0.0.zip` from the [release page](https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/tag/v1.0.0) and extract it to the root of your SD card, so the files end up in:
 
    ```text
    sdmc:/switch/wwenx/
@@ -150,6 +157,7 @@ Keep `wwenx.nro` and `wwenx.toml` from the same release together. Back up your s
 | `banjo_renut_dynamic_resolution_handheld` | `true` | Dynamic resolution in handheld mode (540–720p) |
 | `user_language` | `1` | `1` English, `3` German, `4` French, `5` Spanish, `6` Italian |
 | `wwenx_target_info_from_packet` | `true` | Gamma/bias from the draw's destination packet (the flash fix). `false` for comparison only |
+| `wwenx_boot_splash` | `true` | The boot screen. `false` goes straight to the game. Not in the default file: add the line yourself |
 | `input_p1`, `input_p2` | empty | Per-player button mapping |
 
 Settings can also be changed in-game from the menu (L + R + D-PAD UP).
@@ -158,13 +166,13 @@ Settings can also be changed in-game from the menu (L + R + D-PAD UP).
 
 - The port targets the Xbox 360 disc with title ID `54510866` and Title Update 2. Other versions are not supported.
 - Dynamic resolution may lower the internal resolution below 720p in very heavy scenes to keep 60 FPS.
-- wwenx v0.1.0 is the first public release. If you find a problem, please report it with the logs described below.
+- No known bugs remain in v1.0.0. If you do find a problem, please report it with the logs described below.
 
 ## Reporting problems
 
 Open a GitHub issue and include:
 
-- wwenx version (`0.1.0`).
+- wwenx version (`1.0.0`).
 - Nintendo Switch model (OLED, LCD, Lite) and whether you were docked or in handheld mode.
 - What you were doing and where the issue happened.
 - A description of the problem and, if possible, a short video.
@@ -200,6 +208,7 @@ This port builds on the work of:
 - **hedge-dev** — [XenosRecomp](https://github.com/hedge-dev/XenosRecomp).
 - **fincs** — deko3d and uam.
 - **devkitPro** and **switchbrew** — libnx and homebrew development tools.
+- **Google** — the Roboto font used in the legal notice (Apache License 2.0).
 - **Microsoft** — DirectX Shader Compiler (build tool, not included in the NRO).
 
 WWE All Stars and all associated intellectual property belong to their respective owners (THQ / 2K / WWE). This is an independent, non-commercial fan project and is not affiliated with, sponsored by or endorsed by the rights holders or Nintendo.
@@ -226,4 +235,4 @@ Users must provide their own legitimate copy of WWE All Stars.
 
 **WWE All Stars on Nintendo Switch.**
 
-**The port continues.**
+**The definitive version.**

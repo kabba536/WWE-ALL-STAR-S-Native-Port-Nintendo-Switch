@@ -8,7 +8,7 @@ No copyrighted game files are distributed here. The build reads your own legally
 
 | File | Purpose |
 |---|---|
-| `wwenx-switch.patch` | The port against `renut_nx_ultimate_base` commit `f4ee8fea0aa1c6d7e7c41fb24e23538a18c8b05f`: renderer integration, packet-driven colour-target fix, game hooks, custom menu, build configuration and tools. |
+| `wwenx-switch.patch` | The port against `renut_nx_ultimate_base` commit `f4ee8fea0aa1c6d7e7c41fb24e23538a18c8b05f`: renderer integration, packet-driven colour-target fix, game hooks, custom menu, boot screen, build configuration and tools. |
 | `build_in_docker.sh` | Runs both stages with Docker from the repository root (WSL2 or Linux). |
 | `builder.sh` | Stage 1 (host tools image): source tree, patch, code generation, shader tools, shader dump and translation. |
 | `switch.sh` | Stage 2 (switch-dev image): CMake/Ninja build with devkitA64 that links `wwenx.nro`. |
@@ -68,6 +68,8 @@ bash source/build_in_docker.sh
 ```
 
 The first run pulls the images and downloads the pinned sources; later runs reuse the Docker volume `wwenx-src` (base tree, built host tools, generated game code, shader dumps) and only rebuild what changed.
+
+If you already have a volume from v0.1.0, use a new one for v1.0.0 (for example `VOLUME=wwenx-src-1.0.0`): the patch applies to the clean base only.
 
 Useful environment variables:
 

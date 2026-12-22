@@ -14,8 +14,8 @@ El overclock es opcional: wwenx funciona a **60 FPS estables** con las frecuenci
 
 ## 2. Descargar el paquete
 
-1. Abre la página de la versión [v0.1.0](https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/tag/v0.1.0).
-2. Descarga `wwenx_0.1.0.zip`. El archivo `Source code` es solo para desarrolladores.
+1. Abre la página de la versión [v1.0.0](https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/tag/v1.0.0).
+2. Descarga `wwenx_1.0.0.zip`. El archivo `Source code` es solo para desarrolladores.
 3. Descomprime el ZIP en la raíz de la tarjeta SD. Los archivos deben quedar así:
 
    ```text
