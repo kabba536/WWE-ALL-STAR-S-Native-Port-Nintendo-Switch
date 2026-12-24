@@ -16,7 +16,6 @@
 </p>
 
 <p align="center">
-  <a href="#fan-trailer">Trailer</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#download">Download</a> ·
   <a href="#performance">Performance</a> ·
@@ -43,6 +42,8 @@ No game files are included. You must provide your own legitimate copy of *WWE Al
 > - **2,024 precompiled shaders** embedded in the NRO: every shader from the game's packages plus the five the game generates at runtime.
 > - **Custom in-game menu** opened with **L + R + D-PAD UP**.
 > - **Dynamic resolution** targeting 720p docked (576–720p) and 540–720p handheld, with 4x MSAA on by default.
+
+https://github.com/user-attachments/assets/985ebe61-67a5-4489-bde7-6549e4bb86a6
 
 <img src="images/match_clip.webp" alt="John Cena against Rey Mysterio, recorded on a Nintendo Switch" width="100%">
 
