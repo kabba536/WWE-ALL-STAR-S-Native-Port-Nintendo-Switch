@@ -49,14 +49,6 @@ https://github.com/user-attachments/assets/985ebe61-67a5-4489-bde7-6549e4bb86a6
 
 <p align="center"><i>Recorded on a Nintendo Switch.</i></p>
 
-## Fan trailer
-
-<p align="center">
-  <a href="https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/raw/main/images/wwenx_fan_trailer.mp4"><img src="images/trailer.jpg" alt="Watch the fan trailer" width="80%"></a>
-</p>
-
-<p align="center"><i>Click the picture to download the video (MP4, 10 MB). Fan-made and unofficial. Scenes marked "Captured on Nintendo Switch" come from this port; the other matches come from the original game's own video, and the music from its 2011 trailer.</i></p>
-
 ## Screenshots
 
 All pictures were captured on a Nintendo Switch.
