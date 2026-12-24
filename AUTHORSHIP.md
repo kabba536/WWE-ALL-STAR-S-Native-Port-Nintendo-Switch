@@ -9,8 +9,8 @@ Copyright © 2026 Kabba ([@kabba536](https://github.com/kabba536))
 The texts and any images of my own in this repository are © 2026 Kabba, all rights reserved. You may link to this page and
 quote it with credit. You may not republish it as your own project.
 
-The screenshots and videos show *WWE All Stars*, whose content belongs to its owners. The fan trailer also uses footage from
-the game's original 2011 trailer and the Nintendo Switch logo animation, which belong to their owners.
+The screenshots and videos show *WWE All Stars*, whose content belongs to its owners. The fan trailer also uses video from
+the original game, music from its 2011 trailer and the Nintendo Switch logo animation, which belong to their owners.
 
 ## The port
 
@@ -43,8 +43,8 @@ Copyright © 2026 Kabba ([@kabba536](https://github.com/kabba536))
 
 Os textos e as imagens da minha autoria neste repositório são © 2026 Kabba, todos os direitos reservados. Podes pôr um link
 para esta página e citá-la com crédito. Não a podes republicar como se fosse um projeto teu. As capturas e os vídeos mostram
-*WWE All Stars*, cujo conteúdo pertence aos seus donos. O fan trailer usa também imagens do trailer original de 2011 e a
-animação do logótipo da Nintendo Switch, que pertencem aos seus donos.
+*WWE All Stars*, cujo conteúdo pertence aos seus donos. O fan trailer usa também vídeo do jogo original, a música do
+trailer de 2011 e a animação do logótipo da Nintendo Switch, que pertencem aos seus donos.
 
 O port assenta em projetos sob a GNU GPL v3 (ver os [créditos](README_PT.md#créditos)), por isso o seu código está também sob
 essa licença (ver [LICENSE](LICENSE)), com os termos adicionais da secção 7 indicados acima. O código-fonte está em
