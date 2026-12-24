@@ -38,10 +38,10 @@ Não inclui ficheiros do jogo. Precisas da tua própria cópia legítima do *WWE
 ## Fan trailer
 
 <p align="center">
-  <a href="images/wwenx_fan_trailer.mp4"><img src="images/trailer.jpg" alt="Ver o fan trailer" width="80%"></a>
+  <a href="https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/raw/main/images/wwenx_fan_trailer.mp4"><img src="images/trailer.jpg" alt="Ver o fan trailer" width="80%"></a>
 </p>
 
-<p align="center"><i>Feito por fãs, não oficial. As cenas com a legenda "Captured on Nintendo Switch" são deste port; o resto vem do trailer original do jogo, de 2011.</i></p>
+<p align="center"><i>Clica na imagem para descarregar o vídeo (MP4, 9 MB). Feito por fãs, não oficial. As cenas com a legenda "Captured on Nintendo Switch" são deste port; o resto vem do trailer original do jogo, de 2011.</i></p>
 
 ## Imagens
 

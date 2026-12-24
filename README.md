@@ -51,10 +51,10 @@ No game files are included. You must provide your own legitimate copy of *WWE Al
 ## Fan trailer
 
 <p align="center">
-  <a href="images/wwenx_fan_trailer.mp4"><img src="images/trailer.jpg" alt="Watch the fan trailer" width="80%"></a>
+  <a href="https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/raw/main/images/wwenx_fan_trailer.mp4"><img src="images/trailer.jpg" alt="Watch the fan trailer" width="80%"></a>
 </p>
 
-<p align="center"><i>Fan-made and unofficial. Scenes marked "Captured on Nintendo Switch" come from this port; the rest is footage from the game's original 2011 trailer.</i></p>
+<p align="center"><i>Click the picture to download the video (MP4, 9 MB). Fan-made and unofficial. Scenes marked "Captured on Nintendo Switch" come from this port; the rest is footage from the game's original 2011 trailer.</i></p>
 
 ## Screenshots
 
