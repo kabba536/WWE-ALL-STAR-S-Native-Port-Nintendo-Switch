@@ -1,10 +1,38 @@
-# WWE All Stars Native Port for Nintendo Switch
+<p align="center">
+  <img src="images/banner.jpg" alt="WWE All Stars, native port for Nintendo Switch, by Kabba536" width="100%">
+</p>
 
-**wwenx** is a native port of WWE All Stars for Nintendo Switch, based on the static recompilation of the original Xbox 360 executable.
+<h1 align="center">WWE All Stars Native Port for Nintendo Switch</h1>
 
-Play WWE All Stars directly on Nintendo Switch hardware with a native rendering pipeline, a custom in-game settings menu and a steady 60 FPS experience at stock clock speeds.
+<p align="center">
+  <b>Port by Kabba (<a href="https://github.com/kabba536">@kabba536</a>)</b> · <a href="README_PT.md">Ler em português</a> · <a href="INSTALL_ES.md">Instalación en español</a>
+</p>
 
-No game files are included. You must provide your own legitimate copy of WWE All Stars for Xbox 360 and Title Update 2.
+<p align="center">
+  <a href="#requirements"><img src="https://img.shields.io/badge/platform-Nintendo_Switch-e60012?style=for-the-badge" alt="Platform: Nintendo Switch"></a>
+  <a href="https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-2ea44f?style=for-the-badge" alt="Release: v1.0.0"></a>
+  <a href="#performance"><img src="https://img.shields.io/badge/60_FPS-stock_clocks-f0a500?style=for-the-badge" alt="60 FPS at stock clocks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-1f6feb?style=for-the-badge" alt="License: GPL-3.0"></a>
+</p>
+
+<p align="center">
+  <a href="#fan-trailer">Trailer</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#download">Download</a> ·
+  <a href="#performance">Performance</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#support-the-project">Support</a> ·
+  <a href="#credits">Credits</a>
+</p>
+
+---
+
+**wwenx** is a native port of *WWE All Stars* for Nintendo Switch, based on the static recompilation of the original Xbox 360 executable.
+
+Legends and Superstars meet in the ring directly on Nintendo Switch hardware, with a native rendering pipeline, a custom in-game settings menu and a steady 60 FPS at stock clock speeds.
+
+No game files are included. You must provide your own legitimate copy of *WWE All Stars* for Xbox 360 and Title Update 2.
 
 > [!IMPORTANT]
 > **wwenx v1.0.0 is the definitive version.** The port is complete and fully playable, with no known bugs.
@@ -15,6 +43,34 @@ No game files are included. You must provide your own legitimate copy of WWE All
 > - **2,024 precompiled shaders** embedded in the NRO: every shader from the game's packages plus the five the game generates at runtime.
 > - **Custom in-game menu** opened with **L + R + D-PAD UP**.
 > - **Dynamic resolution** targeting 720p docked (576–720p) and 540–720p handheld, with 4x MSAA on by default.
+
+<img src="images/match_clip.webp" alt="John Cena against Rey Mysterio, recorded on a Nintendo Switch" width="100%">
+
+<p align="center"><i>Recorded on a Nintendo Switch.</i></p>
+
+## Fan trailer
+
+<p align="center">
+  <a href="images/wwenx_fan_trailer.mp4"><img src="images/trailer.jpg" alt="Watch the fan trailer" width="80%"></a>
+</p>
+
+<p align="center"><i>Fan-made and unofficial. Scenes marked "Captured on Nintendo Switch" come from this port; the rest is footage from the game's original 2011 trailer.</i></p>
+
+## Screenshots
+
+All pictures were captured on a Nintendo Switch.
+
+![John Cena lifting Rey Mysterio for a finisher, running on a Nintendo Switch](images/finisher.jpg)
+
+| | |
+|---|---|
+| ![Face-off in the ring](images/faceoff.jpg) | ![A kick to the chest](images/kick.jpg) |
+| ![A slam in mid-move](images/slam.jpg) | ![Setting up the finisher](images/lift.jpg) |
+| ![A signature move landing](images/impact.jpg) | ![Winner by knock-out](images/winner.jpg) |
+
+![The victory salute](images/salute.jpg)
+
+The pictures and the clip were recorded on 17 December 2026 with a development build and the processor's clock raised. The brightness flashes that build still had were fixed before the first release.
 
 ## Download
 
@@ -89,6 +145,17 @@ The menu header shows `WWE ALL STARS / wwenx | Nintendo Switch | by Kabba536`.
 ## How it works
 
 wwenx is not an emulator.
+
+```mermaid
+flowchart LR
+    A["Your own Xbox 360 disc<br>and Title Update 2"] --> B["default.xex<br>PowerPC code"]
+    A --> C["UE3 packages<br>2,019 shader containers"]
+    B -->|"ReXGlue"| D["Native ARM64 code"]
+    C -->|"XenosRecomp + uam"| E["Native Switch shaders"]
+    D --> F(["wwenx.nro"])
+    E --> F
+    G["reNut renderer<br>on deko3d"] --> F
+```
 
 The original Xbox 360 PowerPC executable (with Title Update 2 applied) is statically recompiled ahead of time into native ARM64 machine code using a modified ReXGlue runtime and the `renut` D3D GPU layer running on deko3d. The port includes native input handling, audio and video decoding, and a custom settings menu.
 
@@ -213,7 +280,9 @@ This port builds on the work of:
 
 WWE All Stars and all associated intellectual property belong to their respective owners (THQ / 2K / WWE). This is an independent, non-commercial fan project and is not affiliated with, sponsored by or endorsed by the rights holders or Nintendo.
 
-## Source code
+## Authorship and source code
+
+**If you use this work, credit Kabba (kabba536) with a link to this repository, say what you changed, and do not present it as your own.** These terms are part of the licence of the parts written for this port: please read [AUTHORSHIP.md](AUTHORSHIP.md) before reusing anything.
 
 wwenx is distributed under the GNU General Public License v3 (GPL-3.0). See [LICENSE](LICENSE).
 

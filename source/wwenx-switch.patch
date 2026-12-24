@@ -31838,11 +31838,13 @@ index 7e1291d8b167221cd4281f330fca55a25b57d34f..71e3cfa08b5ac5864e94287a1fa7fb21
    ui->scale = g_ui_scale;
 diff --git a/app/src/wwe_boot_splash.cpp b/app/src/wwe_boot_splash.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..b3e151d17b3ef338ac5e0e51a9f283aa16a2f892
+index 0000000000000000000000000000000000000000..f06ccea89b87deb32c56dcd96cfd603a410b1bba
 --- /dev/null
 +++ b/app/src/wwe_boot_splash.cpp
-@@ -0,0 +1,145 @@
-+// wwenx (2026-12-20, from wwenx): the boot sequence (wwe_boot_splash.h), gta4nx's v55c screens and times as a dialog of the SDK's drawer: the
+@@ -0,0 +1,147 @@
++// Copyright (C) 2026 Kabba536 (https://github.com/kabba536). GPL-3.0, with the additional terms in AUTHORSHIP.md:
++// this notice must be kept, and modified versions must be marked as such.
++// wwenx (2026-12-20): the boot sequence (wwe_boot_splash.h), gta4nx's v55c screens and times as a dialog of the SDK's drawer: the
 +// overlay pump (renut_engine/gpu/overlay/app_integration.cpp) presents it while the game has not drawn yet.
 +#include "wwe_boot_splash.h"
 +
@@ -31989,11 +31991,13 @@ index 0000000000000000000000000000000000000000..b3e151d17b3ef338ac5e0e51a9f283aa
 +}  // namespace wwenx::boot_splash
 diff --git a/app/src/wwe_boot_splash.h b/app/src/wwe_boot_splash.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..77d0a0fdfe1513bf6988219591436c53958f2c32
+index 0000000000000000000000000000000000000000..459eec52059ba9380adb7f2a9d975ba91bf3b8f7
 --- /dev/null
 +++ b/app/src/wwe_boot_splash.h
-@@ -0,0 +1,20 @@
-+// wwenx (2026-12-20, from wwenx): the port's own boot sequence, as gta4nx's: the yellow logo (4 s), the blue logo (3.2 s), the legal
+@@ -0,0 +1,22 @@
++// Copyright (C) 2026 Kabba536 (https://github.com/kabba536). GPL-3.0, with the additional terms in AUTHORSHIP.md:
++// this notice must be kept, and modified versions must be marked as such.
++// wwenx (2026-12-20): the port's own boot sequence, as gta4nx's: the yellow logo (4 s), the blue logo (3.2 s), the legal
 +// notice (6 s). wwe_boot_splash.cpp.
 +#pragma once
 +#include <functional>

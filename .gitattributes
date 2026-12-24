@@ -4,3 +4,6 @@
 *.toml text eol=lf
 *.txt text eol=lf
 *.patch -text
+*.jpg binary
+*.webp binary
+*.mp4 binary
