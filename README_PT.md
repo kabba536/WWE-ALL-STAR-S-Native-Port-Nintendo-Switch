@@ -31,17 +31,11 @@ Não inclui ficheiros do jogo. Precisas da tua própria cópia legítima do *WWE
 > - **Resolução dinâmica** e 4x MSAA ligados por omissão.
 > - **Ecrã de início** com os logótipos do projeto e o aviso legal.
 
+https://github.com/user-attachments/assets/985ebe61-67a5-4489-bde7-6549e4bb86a6
+
 <img src="images/match_clip.webp" alt="John Cena contra Rey Mysterio, gravado numa Nintendo Switch" width="100%">
 
 <p align="center"><i>Gravado numa Nintendo Switch.</i></p>
-
-## Fan trailer
-
-<p align="center">
-  <a href="https://github.com/kabba536/WWE-ALL-STAR-S-Native-Port-Nintendo-Switch/raw/main/images/wwenx_fan_trailer.mp4"><img src="images/trailer.jpg" alt="Ver o fan trailer" width="80%"></a>
-</p>
-
-<p align="center"><i>Clica na imagem para descarregar o vídeo (MP4, 10 MB). Feito por fãs, não oficial. As cenas com a legenda "Captured on Nintendo Switch" são deste port; os outros combates vêm do vídeo do próprio jogo original e a música do trailer de 2011.</i></p>
 
 ## Imagens
 
